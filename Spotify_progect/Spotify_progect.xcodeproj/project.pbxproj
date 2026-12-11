@@ -6,6 +6,14 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A4A80AB630AD9F0E000CFC90 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = A4A80AB530AD9F0E000CFC90 /* SnapKit */; };
+		A4A80ABB30ADA11B000CFC90 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = A4A80ABA30ADA11B000CFC90 /* Kingfisher */; };
+		A4A80ABE30ADA322000CFC90 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = A4A80ABD30ADA322000CFC90 /* FirebaseAuth */; };
+		A4A80AC030ADA322000CFC90 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = A4A80ABF30ADA322000CFC90 /* FirebaseFirestore */; };
+		A4A80AC230ADA322000CFC90 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = A4A80AC130ADA322000CFC90 /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		A4A80A9C30AD9D0D000CFC90 /* Spotify_progect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Spotify_progect.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +44,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A4A80ABB30ADA11B000CFC90 /* Kingfisher in Frameworks */,
+				A4A80AC030ADA322000CFC90 /* FirebaseFirestore in Frameworks */,
+				A4A80ABE30ADA322000CFC90 /* FirebaseAuth in Frameworks */,
+				A4A80AC230ADA322000CFC90 /* FirebaseStorage in Frameworks */,
+				A4A80AB630AD9F0E000CFC90 /* SnapKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -45,7 +58,7 @@
 		A4A80A9330AD9D0D000CFC90 = {
 			isa = PBXGroup;
 			children = (
-				A4A80A9E30AD9D0D000CFC90 /* Spotify_progect */,
+				A4A80AC330ADA522000CFC90 /* sources */,
 				A4A80A9D30AD9D0D000CFC90 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -56,6 +69,14 @@
 				A4A80A9C30AD9D0D000CFC90 /* Spotify_progect.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		A4A80AC330ADA522000CFC90 /* sources */ = {
+			isa = PBXGroup;
+			children = (
+				A4A80A9E30AD9D0D000CFC90 /* Spotify_progect */,
+			);
+			path = sources;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -78,6 +99,11 @@
 			);
 			name = Spotify_progect;
 			packageProductDependencies = (
+				A4A80AB530AD9F0E000CFC90 /* SnapKit */,
+				A4A80ABA30ADA11B000CFC90 /* Kingfisher */,
+				A4A80ABD30ADA322000CFC90 /* FirebaseAuth */,
+				A4A80ABF30ADA322000CFC90 /* FirebaseFirestore */,
+				A4A80AC130ADA322000CFC90 /* FirebaseStorage */,
 			);
 			productName = Spotify_progect;
 			productReference = A4A80A9C30AD9D0D000CFC90 /* Spotify_progect.app */;
@@ -107,6 +133,11 @@
 			);
 			mainGroup = A4A80A9330AD9D0D000CFC90;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A4A80AB430AD9F0E000CFC90 /* XCRemoteSwiftPackageReference "snapkit" */,
+				A4A80AB930ADA11B000CFC90 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				A4A80ABC30ADA322000CFC90 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A4A80A9D30AD9D0D000CFC90 /* Products */;
 			projectDirPath = "";
@@ -147,10 +178,10 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = A6CQ5J78AZ;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Spotify_progect/Info.plist;
+				INFOPLIST_FILE = sources/Spotify_progect/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = "";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
@@ -180,10 +211,10 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = A6CQ5J78AZ;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Spotify_progect/Info.plist;
+				INFOPLIST_FILE = sources/Spotify_progect/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = "";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
@@ -347,6 +378,61 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A4A80AB430AD9F0E000CFC90 /* XCRemoteSwiftPackageReference "snapkit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/snapkit/snapkit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.0.0;
+			};
+		};
+		A4A80AB930ADA11B000CFC90 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.16.0;
+			};
+		};
+		A4A80ABC30ADA322000CFC90 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A4A80AB530AD9F0E000CFC90 /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A4A80AB430AD9F0E000CFC90 /* XCRemoteSwiftPackageReference "snapkit" */;
+			productName = SnapKit;
+		};
+		A4A80ABA30ADA11B000CFC90 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A4A80AB930ADA11B000CFC90 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		A4A80ABD30ADA322000CFC90 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A4A80ABC30ADA322000CFC90 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		A4A80ABF30ADA322000CFC90 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A4A80ABC30ADA322000CFC90 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		A4A80AC130ADA322000CFC90 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A4A80ABC30ADA322000CFC90 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A4A80A9430AD9D0D000CFC90 /* Project object */;
 }
