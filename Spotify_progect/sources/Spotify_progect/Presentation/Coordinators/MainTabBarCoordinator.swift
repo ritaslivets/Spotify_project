@@ -1,11 +1,5 @@
-//
-//  MainTabBarCoordinator.swift
-//  Spotify_progect
-//
-//  Created by Slivets Margarita on 27.11.26.
-//
-
 import UIKit
+import SnapKit
 
 protocol MainTabBarCoordinatorDelegate: AnyObject {
     func didLogout(_ coordinator: MainTabBarCoordinator)
@@ -15,64 +9,91 @@ final class MainTabBarCoordinator: Coordinator {
     var childCoordinators: [Coordinator] = []
     var navigationController: UINavigationController
     let tabBarController: UITabBarController
+    private let diContainer: DIContainer
     weak var delegate: MainTabBarCoordinatorDelegate?
     
-    init(navigationController: UINavigationController) {
+    init(navigationController: UINavigationController, diContainer: DIContainer) {
         self.navigationController = navigationController
+        self.diContainer = diContainer
         self.tabBarController = UITabBarController()
     }
     
+    @MainActor
     func start() {
-        // 1. Главная
         let homeNav = UINavigationController()
         homeNav.tabBarItem = UITabBarItem(
-            title: "Главная",
-            image: UIImage(systemName: "house"),
-            selectedImage: UIImage(systemName: "house.fill")
+            title: AppStrings.Tabs.home,
+            image: UIImage(systemName: AppIcons.home),
+            selectedImage: UIImage(systemName: AppIcons.homeFill)
         )
-        let homeCoordinator = HomeCoordinator(navigationController: homeNav)
+        let homeCoordinator = HomeCoordinator(navigationController: homeNav, diContainer: diContainer)
         addChild(homeCoordinator)
         homeCoordinator.start()
         
-        // 2. Поиск
         let searchNav = UINavigationController()
         searchNav.tabBarItem = UITabBarItem(
-            title: "Поиск",
-            image: UIImage(systemName: "magnifyingglass"),
-            selectedImage: UIImage(systemName: "magnifyingglass")
+            title: AppStrings.Tabs.search,
+            image: UIImage(systemName: AppIcons.search),
+            selectedImage: UIImage(systemName: AppIcons.search)
         )
-        let searchCoordinator = SearchCoordinator(navigationController: searchNav)
+        let searchCoordinator = SearchCoordinator(navigationController: searchNav, diContainer: diContainer)
         addChild(searchCoordinator)
         searchCoordinator.start()
         
-        // 3. Медиатека
         let libraryNav = UINavigationController()
         libraryNav.tabBarItem = UITabBarItem(
-            title: "Медиатека",
-            image: UIImage(systemName: "books.vertical"),
-            selectedImage: UIImage(systemName: "books.vertical.fill")
+            title: AppStrings.Tabs.library,
+            image: UIImage(systemName: AppIcons.library),
+            selectedImage: UIImage(systemName: AppIcons.libraryFill)
         )
-        let libraryCoordinator = LibraryCoordinator(navigationController: libraryNav)
+        let libraryCoordinator = LibraryCoordinator(navigationController: libraryNav, diContainer: diContainer)
         addChild(libraryCoordinator)
         libraryCoordinator.start()
         
-        // 4. Профиль
         let profileNav = UINavigationController()
         profileNav.tabBarItem = UITabBarItem(
-            title: "Профиль",
-            image: UIImage(systemName: "person"),
-            selectedImage: UIImage(systemName: "person.fill")
+            title: AppStrings.Tabs.profile,
+            image: UIImage(systemName: AppIcons.profile),
+            selectedImage: UIImage(systemName: AppIcons.profileFill)
         )
-        let profileCoordinator = ProfileCoordinator(navigationController: profileNav)
+        let profileCoordinator = ProfileCoordinator(navigationController: profileNav, diContainer: diContainer)
         profileCoordinator.delegate = self
         addChild(profileCoordinator)
         profileCoordinator.start()
         
         tabBarController.viewControllers = [homeNav, searchNav, libraryNav, profileNav]
-        tabBarController.tabBar.tintColor = UIColor(red: 0.11, green: 0.73, blue: 0.33, alpha: 1.0) 
+        tabBarController.tabBar.tintColor = AppColors.spotifyGreen
+        
+        setupMiniPlayer()
         
         navigationController.setNavigationBarHidden(true, animated: false)
         navigationController.setViewControllers([tabBarController], animated: true)
+    }
+    
+    @MainActor
+    private func setupMiniPlayer() {
+        let miniPlayer = MiniPlayerView(playerService: diContainer.audioPlayerService)
+        miniPlayer.onTap = { [weak self] in
+            self?.presentFullPlayer()
+        }
+        
+        tabBarController.view.addSubview(miniPlayer)
+        miniPlayer.snp.makeConstraints { make in
+            make.horizontalEdges.equalToSuperview().inset(AppLayout.Spacing.sm)
+            make.bottom.equalTo(tabBarController.tabBar.snp.top).offset(-AppLayout.Spacing.xs)
+            make.height.equalTo(AppLayout.Size.miniPlayerHeight)
+        }
+    }
+    
+    @MainActor
+    private func presentFullPlayer() {
+        let viewModel = FullPlayerViewModel(
+            playerService: diContainer.audioPlayerService,
+            musicRepository: diContainer.musicRepository
+        )
+        let fullPlayerVC = FullPlayerViewController(viewModel: viewModel)
+        fullPlayerVC.modalPresentationStyle = .pageSheet
+        tabBarController.present(fullPlayerVC, animated: true)
     }
 }
 

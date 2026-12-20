@@ -1,10 +1,3 @@
-//
-//  FirebaseAuthService.swift
-//  Spotify_progect
-//
-//  Created by Slivets Margarita on 6.12.26.
-//
-
 import Foundation
 import FirebaseAuth
 import FirebaseFirestore
@@ -16,9 +9,9 @@ enum AuthServiceError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .userNotFound:
-            return "Пользователь не найден. Пожалуйста, войдите в аккаунт."
+            return AppStrings.Auth.userNotFoundError
         case .invalidProfileData:
-            return "Не удалось загрузить данные профиля."
+            return AppStrings.Auth.invalidProfileError
         }
     }
 }
@@ -48,20 +41,19 @@ final class FirebaseAuthService {
             id: uid,
             email: email,
             displayName: displayName,
-            subscriptionType: "Spotify Premium",
+            subscriptionType: AppStrings.Auth.premiumSubscription,
             createdAt: Date()
         )
         
-        // Сохраняем профиль в коллекцию users в Firestore
         let userData: [String: Any] = [
-            "id": profile.id,
-            "email": profile.email,
-            "displayName": profile.displayName,
-            "subscriptionType": profile.subscriptionType,
-            "createdAt": Timestamp(date: profile.createdAt)
+            AppKeys.FirestoreFields.id: profile.id,
+            AppKeys.FirestoreFields.email: profile.email,
+            AppKeys.FirestoreFields.displayName: profile.displayName,
+            AppKeys.FirestoreFields.subscriptionType: profile.subscriptionType,
+            AppKeys.FirestoreFields.createdAt: Timestamp(date: profile.createdAt)
         ]
         
-        try await db.collection("users").document(uid).setData(userData)
+        try await db.collection(AppKeys.FirestoreCollections.users).document(uid).setData(userData)
         return profile
     }
     
@@ -77,15 +69,15 @@ final class FirebaseAuthService {
     }
     
     private func fetchUserProfile(uid: String) async throws -> UserProfile {
-        let snapshot = try await db.collection("users").document(uid).getDocument()
+        let snapshot = try await db.collection(AppKeys.FirestoreCollections.users).document(uid).getDocument()
         guard let data = snapshot.data() else {
             throw AuthServiceError.invalidProfileData
         }
         
-        let email = data["email"] as? String ?? auth.currentUser?.email ?? ""
-        let displayName = data["displayName"] as? String ?? "Слушатель"
-        let subscriptionType = data["subscriptionType"] as? String ?? "Spotify Free"
-        let timestamp = data["createdAt"] as? Timestamp
+        let email = data[AppKeys.FirestoreFields.email] as? String ?? auth.currentUser?.email ?? ""
+        let displayName = data[AppKeys.FirestoreFields.displayName] as? String ?? AppStrings.Auth.defaultUserName
+        let subscriptionType = data[AppKeys.FirestoreFields.subscriptionType] as? String ?? AppStrings.Auth.defaultSubscription
+        let timestamp = data[AppKeys.FirestoreFields.createdAt] as? Timestamp
         let createdAt = timestamp?.dateValue() ?? Date()
         
         return UserProfile(

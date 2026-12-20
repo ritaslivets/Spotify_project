@@ -24,14 +24,13 @@ final class LoginViewController: UIViewController {
     
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "Миллионы треков.\nБесплатно в Spotify."
+        label.text = AppStrings.Auth.loginTitle
         label.textColor = AppColors.textPrimary
-        label.font = .systemFont(ofSize: 28, weight: .bold)
+        label.font = .systemFont(ofSize: AppLayout.FontSize.heroTitle, weight: .bold)
         label.textAlignment = .center
         label.numberOfLines = 0
         return label
     }()
-    
     private let emailTextField = SpotifyTextField(
         placeholder: "Электронная почта",
         keyboardType: .emailAddress

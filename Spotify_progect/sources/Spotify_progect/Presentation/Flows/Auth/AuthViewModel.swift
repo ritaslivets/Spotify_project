@@ -1,17 +1,9 @@
-//
-//  AuthViewModel.swift
-//  Spotify_progect
-//
-//  Created by Slivets Margarita on 6.12.26.
-//
-
 import Foundation
 
 @MainActor
 final class AuthViewModel {
     private let authRepository: AuthRepositoryProtocol
     
-    // Замыкания для связи с View и Координатором
     var onLoadingStateChanged: ((Bool) -> Void)?
     var onError: ((String) -> Void)?
     var onAuthSuccess: (() -> Void)?
@@ -23,7 +15,7 @@ final class AuthViewModel {
     func login(email: String?, password: String?) {
         guard let email = email?.trimmingCharacters(in: .whitespacesAndNewlines), !email.isEmpty,
               let password = password, !password.isEmpty else {
-            onError?("Введите email и пароль")
+            onError?(AppStrings.Auth.emptyCredentialsError)
             return
         }
         
@@ -42,15 +34,15 @@ final class AuthViewModel {
     
     func register(name: String?, email: String?, password: String?) {
         guard let name = name?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else {
-            onError?("Введите ваше имя")
+            onError?(AppStrings.Auth.emptyNameError)
             return
         }
         guard let email = email?.trimmingCharacters(in: .whitespacesAndNewlines), !email.isEmpty else {
-            onError?("Введите корректный email")
+            onError?(AppStrings.Auth.emptyEmailError)
             return
         }
-        guard let password = password, password.count >= 6 else {
-            onError?("Пароль должен содержать минимум 6 символов")
+        guard let password = password, password.count >= AppLayout.Timing.minPasswordLength else {
+            onError?(AppStrings.Auth.shortPasswordError)
             return
         }
         

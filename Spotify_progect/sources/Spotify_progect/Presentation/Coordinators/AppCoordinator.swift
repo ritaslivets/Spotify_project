@@ -38,9 +38,13 @@ final class AppCoordinator: Coordinator {
         authCoordinator.start()
     }
     
+    @MainActor
     private func showMainFlow() {
         childCoordinators.removeAll()
-        let mainCoordinator = MainTabBarCoordinator(navigationController: navigationController)
+        let mainCoordinator = MainTabBarCoordinator(
+            navigationController: navigationController,
+            diContainer: diContainer
+        )
         mainCoordinator.delegate = self
         addChild(mainCoordinator)
         mainCoordinator.start()
